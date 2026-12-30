@@ -96,7 +96,7 @@ def _y(target: str, v):
 def _fit(x, y):
     if len(set(y)) < 2:
         return None
-    m = LogisticRegression(max_iter=2000, C=4.0, class_weight="balanced")
+    m = LogisticRegression(max_iter=2000, alpha=0.25, class_weight="balanced")
     m.fit(x, y)
     return m
 

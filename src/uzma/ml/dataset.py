@@ -221,7 +221,7 @@ def build_panel(raw: RawData, horizons: list[int], lag: int = 1,
         mk = f[f"r{k}"].where(eligible).median(axis=1)
         f[f"mkt_r{k}"] = pd.DataFrame({c: mk for c in cols}, index=sessions)
     f["rel_r20"] = f["r20"] - f["mkt_r20"]
-    f["dow"] = pd.DataFrame({c: sessions.dayofweek for c in cols}, index=sessions).astype(float)
+    f["dow"] = pd.DataFrame({c: sessions.day_of_week for c in cols}, index=sessions).astype(float)
     f["month"] = pd.DataFrame({c: sessions.month for c in cols}, index=sessions).astype(float)
     if len(raw.usd) >= 2:
         usd = raw.usd.sort_index()
