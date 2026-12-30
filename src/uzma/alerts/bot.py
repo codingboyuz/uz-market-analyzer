@@ -81,7 +81,11 @@ def cmd_watch(sf, settings, chat_id, args):
     for key in args:
         sec, _ = _security(sf, settings, key)
         with sf() as s:
-            if s.query(WatchItem).filter_by(chat_id=chat_id).count() >= MAX_WATCH:
+            mine = s.query(WatchItem).filter_by(chat_id=chat_id)
+            if mine.filter_by(isin=sec["isin"]).count():  # ro'yxat to'la bo'lsa ham limit xatosi emas
+                added.append(f"{sec['ticker']} (avval qo'shilgan)")
+                continue
+            if mine.count() >= MAX_WATCH:
                 raise BotError(f"Ko'pi bilan {MAX_WATCH} ta qog'oz kuzatish mumkin.")
         try:
             with sf.begin() as s:

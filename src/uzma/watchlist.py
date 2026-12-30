@@ -37,6 +37,10 @@ def add(sf, settings: Settings, isin: str) -> bool:
     """True: qo'shildi, False: avval bor edi. Limitdan oshsa ValueError."""
     chat = owner_chat(settings)
     with sf() as s:
+        exists = s.scalar(select(func.count()).select_from(WatchItem)
+                          .where(WatchItem.chat_id == chat, WatchItem.isin == isin))
+        if exists:  # ro'yxat to'la bo'lsa ham bu limit xatosi emas
+            return False
         n = s.scalar(select(func.count()).select_from(WatchItem).where(WatchItem.chat_id == chat))
         if n >= MAX_WATCH:
             raise ValueError(f"Ko'pi bilan {MAX_WATCH} ta qog'oz kuzatish mumkin.")
