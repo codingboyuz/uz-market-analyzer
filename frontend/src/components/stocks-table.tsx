@@ -126,7 +126,7 @@ export function StocksTable({ stocks, initialView = "simple" }: { stocks: Stock[
           <input type="checkbox" checked={liquidOnly} onChange={(e) => setLiquidOnly(e.target.checked)} />
           Faqat oson sotiladiganlar
         </label>
-        <span className="text-xs text-muted">{rows.length} ta</span>
+        <span role="status" className="text-xs text-muted">{rows.length} ta</span>
         <button onClick={exportCsv} disabled={rows.length === 0} title="Ko'rinib turgan qatorlarni Excel uchun yuklab olish"
           className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-accent-soft disabled:opacity-50">
           CSV yuklab olish
