@@ -46,6 +46,7 @@ jobs:
       - run: docker build -t uzma-dashboard:ci frontend
       - name: compose fayli to'g'riligi
         run: |
+          cp .env.example .env
           POSTGRES_PASSWORD=x UZMA_DOMAIN=example.uz UZMA_AUTH_USER=a UZMA_AUTH_HASH=h \
             docker compose -f docker-compose.yml config -q
         env:
