@@ -63,6 +63,7 @@ jobs:
   # Ixtiyoriy: repo Settings -> Variables: DEPLOY_ENABLED=true; Secrets: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: [docker]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
     steps:
