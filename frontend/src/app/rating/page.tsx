@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/skeleton";
 import Link from "next/link";
@@ -5,6 +6,8 @@ import { ScoreBar } from "@/components/charts";
 import { Badge, Card, Change, ErrorView, Notice, PageTitle } from "@/components/ui";
 import { api, type StocksResponse } from "@/lib/api";
 import { pct, price, som, stockName } from "@/lib/format";
+
+export const metadata: Metadata = { title: "Reyting va bashorat" };
 
 async function RatingPageContent() {
   let data: StocksResponse;

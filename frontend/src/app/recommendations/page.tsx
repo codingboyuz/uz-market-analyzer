@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BreadthChart, ForecastChart, MomentumChart } from "@/components/charts";
@@ -6,6 +7,8 @@ import { Badge, Card, Change, ErrorView, Notice, PageTitle, Stat } from "@/compo
 import { api, type RecCard, type RecommendationsResponse } from "@/lib/api";
 import { num, pct, price, som, stockName } from "@/lib/format";
 import { easeOfSale, riskLevel } from "@/lib/plain";
+
+export const metadata: Metadata = { title: "Nimaga e'tibor berish" };
 
 function verdictTone(acc: number | null | undefined, base: number | null | undefined) {
   if (acc == null || base == null) return "text-muted";

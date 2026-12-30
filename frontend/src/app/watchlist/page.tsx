@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/skeleton";
@@ -5,6 +6,8 @@ import { Card, Change, ErrorView, Notice, PageTitle } from "@/components/ui";
 import { api, type WatchlistResponse } from "@/lib/api";
 import { pct, price, som, stockName } from "@/lib/format";
 import { changeWatch } from "./actions";
+
+export const metadata: Metadata = { title: "Kuzatuvim" };
 
 async function WatchlistContent({ searchParams }: { searchParams: Promise<{ err?: string }> }) {
   const { err } = await searchParams;

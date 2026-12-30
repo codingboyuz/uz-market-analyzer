@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { StrategyGrowthChart } from "@/components/charts";
@@ -5,6 +6,8 @@ import { PageSkeleton } from "@/components/skeleton";
 import { Badge, Card, Change, ErrorView, Notice, PageTitle } from "@/components/ui";
 import { api, type StrategiesResponse, type Strategy } from "@/lib/api";
 import { pct, price, som } from "@/lib/format";
+
+export const metadata: Metadata = { title: "Strategiyalar sinovi" };
 
 function Row({ label, a, b }: { label: string; a: number | undefined; b: number | undefined }) {
   return (

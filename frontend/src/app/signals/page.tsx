@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/skeleton";
@@ -6,6 +7,8 @@ import { api, type Stock, type StocksResponse } from "@/lib/api";
 import { pct, price, stockName } from "@/lib/format";
 import { easeOfSale, riskLevel } from "@/lib/plain";
 import { evaluate, MIN_CHECKS, type Verdict } from "@/lib/signals";
+
+export const metadata: Metadata = { title: "Qachon olish va sotish" };
 
 type Row = { s: Stock; v: Verdict };
 

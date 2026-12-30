@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Card, PageTitle } from "@/components/ui";
+
+export const metadata: Metadata = { title: "Yangi boshlovchilar uchun" };
 
 const TERMS: [string, string][] = [
   ["Aksiya", "Kompaniyaning bir ulushi. Aksiya egasi kompaniya foydasidan (dividend) va narx o'sishidan daromad olishi mumkin, lekin narx tushsa zarar ko'radi."],

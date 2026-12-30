@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { changeWatch } from "@/app/watchlist/actions";
 import { PageSkeleton } from "@/components/skeleton";
@@ -154,6 +155,11 @@ async function StockContent({ params, searchParams }: Props) {
       </details>
     </>
   );
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { ticker } = await params;
+  return { title: decodeURIComponent(ticker).toUpperCase() };
 }
 
 export default function StockPage({ params, searchParams }: Props) {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { EquityChart, MonthlyAucChart } from "@/components/ml-charts";
@@ -6,6 +7,8 @@ import { PageSkeleton } from "@/components/skeleton";
 import { Badge, Card, ErrorView, Notice, PageTitle, Stat } from "@/components/ui";
 import { api, type MlHorizon, type MlReport, type MlResponse } from "@/lib/api";
 import { changeClass, num, pct } from "@/lib/format";
+
+export const metadata: Metadata = { title: "ML tajriba" };
 
 const f3 = (v: number | null | undefined) => (v == null ? "—" : v.toFixed(3));
 
