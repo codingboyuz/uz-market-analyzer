@@ -46,6 +46,18 @@ ORG_OF_TICKER = {x["ticker"]: x["organization_id"] or x["isin"] for x in UNI["se
 ORG_OF_ISIN = {x["isin"]: x["organization_id"] or x["isin"] for x in UNI["securities"]}
 
 
+@pytest.mark.parametrize(("name", "ticker"), [
+    ("Биокимё", "BIOK"), ("Biokimyo", "BIOK"),
+    ("Охангарон дон", "OHDN"), ("Ohangaron don", "OHDN"),
+    ("Узбекинвест", "UZINP"), ("O'zbekinvest", "UZINP"),
+    ("Узбекгеофизика", "UZGFP"), ("O'zbekgeofizika", "UZGFP"),
+])
+def test_company_names_are_linked(linker, name, ticker):
+    refs = linker.link(f"{name} 2026: dividend")
+    assert {ORG_OF_ISIN[r.isin] for r in refs} == {ORG_OF_TICKER[ticker]}
+    assert refs[0].method == "dictionary"
+
+
 # --- fikstura va aniqlik -----------------------------------------------------------------------
 def test_fixture_size():
     assert len(ROWS) >= 100
