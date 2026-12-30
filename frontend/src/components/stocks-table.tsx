@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Stock } from "@/lib/api";
+import { downloadCsv, toCsv } from "@/lib/csv";
 import { changeClass, pct, price, ratio, som, stockName, stockType } from "@/lib/format";
 import { easeOfSale, riskLevel, type Tone } from "@/lib/plain";
 
@@ -46,6 +47,10 @@ const FUND_COLS: Col[] = [
   { key: "earnings_growth_yoy", label: "Foyda o'sishi", title: "Oxirgi yillik sof foyda o'tgan yilgiga nisbatan", fmt: (s) => pct(s.earnings_growth_yoy, 0), cls: (s) => changeClass(s.earnings_growth_yoy) },
   { key: "avg_daily_value_30", label: "Kunlik savdo", title: "30 kunlik o'rtacha kunlik savdo hajmi, so'm", fmt: (s) => som(s.avg_daily_value_30) },
 ];
+
+// CSV'da xom qiymat chiqadi, shuning uchun "Xavf" emas, "Volatillik" kabi aniq nom kerak (foizlar ulushda: 0,1 = 10%)
+const CSV_LABEL: Partial<Record<keyof Stock, string>> = Object.fromEntries(
+  [...SIMPLE_COLS, ...FUND_COLS, ...MARKET_COLS].map((c) => [c.key, c.label]));
 
 type Filters = { minDiv: string; maxPe: string; minRoe: string; minLiq: string; hideFlagged: boolean };
 const EMPTY: Filters = { minDiv: "", maxPe: "", minRoe: "", minLiq: "", hideFlagged: false };
@@ -97,6 +102,13 @@ export function StocksTable({ stocks, initialView = "simple" }: { stocks: Stock[
       });
   }, [stocks, q, sort, liquidOnly, view, f]);
 
+  // Ekrandagi ustunlar va qatorlar, lekin yaxlitlanmagan qiymatlar bilan
+  const exportCsv = () => downloadCsv(`aksiyalar_${view}.csv`, toCsv(
+    ["Ticker", "Nomi", "Turi", "ISIN", ...cols.map((c) => CSV_LABEL[c.key] ?? c.label)],
+    rows.map((s) => [s.ticker, stockName(s), stockType(s.stock_type), s.isin,
+      ...cols.map((c) => s[c.key] as string | number | null)]),
+  ));
+
   return (
     <div className="card">
       <div className="flex flex-wrap items-center gap-3 p-4 border-b border-border">
@@ -115,6 +127,10 @@ export function StocksTable({ stocks, initialView = "simple" }: { stocks: Stock[
           Faqat oson sotiladiganlar
         </label>
         <span className="text-xs text-muted">{rows.length} ta</span>
+        <button onClick={exportCsv} disabled={rows.length === 0} title="Ko'rinib turgan qatorlarni Excel uchun yuklab olish"
+          className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-accent-soft disabled:opacity-50">
+          CSV yuklab olish
+        </button>
       </div>
       {view === "fund" && (
         <div className="flex flex-wrap items-center gap-4 px-4 py-3 border-b border-border bg-accent-soft/40">
