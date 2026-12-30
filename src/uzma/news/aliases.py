@@ -3,6 +3,10 @@ Bazadagi `entity_aliases` jadvaliga qo'shimcha; nomlardan avtomatik variantlar h
 Yangi sinonimni `uzma news alias "Хамкорбанк" HMKB` bilan qo'shing."""
 
 SEED_ALIASES: dict[str, list[str]] = {
+    "AGBA": ["Агробанк", "Agrobank"],
+    "ALKB": ["Алокабанк", "Алоқабанк", "Aloqabank", "Alokabank"],
+    "BRBN": ["Бизнесни ривожлантириш банки", "Банк развития бизнеса", "Biznesni rivojlantirish banki"],
+    "HMKB": ["Хамкорбанк", "Ҳамкорбанк", "Hamkorbank"],
     "INFB": ["Инфинбанк", "InFinBank"],
     "IPKY": ["Ипак йули", "Ипак йўли", "Ipak Yuli", "Ipak Yoli"],
     "IPTB": ["Ипотека-банк", "Ипотека банк", "Ipoteka-bank", "Ipoteka bank", "Ипотекабанк"],
