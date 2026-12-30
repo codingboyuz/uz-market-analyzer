@@ -1,0 +1,3 @@
+# Shaxsiy dashboard: qidiruv tizimlari indekslamasin
+User-agent: *
+Disallow: /
