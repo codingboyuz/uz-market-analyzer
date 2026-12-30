@@ -5,7 +5,7 @@ function cell(v: Cell): string {
   if (v == null) return "";
   if (typeof v === "number") return Number.isFinite(v) ? String(v).replace(".", ",") : "";
   let s = String(v);
-  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // Excel matnni formula deb bajarmasin
+  if (/^\s*[=+\-@]/.test(s)) s = `'${s}`; // Excel matnni formula deb bajarmasin
   return /[";\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
@@ -20,5 +20,5 @@ export function downloadCsv(name: string, csv: string) {
   a.href = url;
   a.download = name;
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 10_000); // brauzer faylni o'qib ulgursin
 }

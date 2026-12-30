@@ -48,6 +48,10 @@ const FUND_COLS: Col[] = [
   { key: "avg_daily_value_30", label: "Kunlik savdo", title: "30 kunlik o'rtacha kunlik savdo hajmi, so'm", fmt: (s) => som(s.avg_daily_value_30) },
 ];
 
+// CSV'da xom qiymat chiqadi, shuning uchun "Xavf" emas, "Volatillik" kabi aniq nom kerak (foizlar ulushda: 0,1 = 10%)
+const CSV_LABEL: Partial<Record<keyof Stock, string>> = Object.fromEntries(
+  [...SIMPLE_COLS, ...FUND_COLS, ...MARKET_COLS].map((c) => [c.key, c.label]));
+
 type Filters = { minDiv: string; maxPe: string; minRoe: string; minLiq: string; hideFlagged: boolean };
 const EMPTY: Filters = { minDiv: "", maxPe: "", minRoe: "", minLiq: "", hideFlagged: false };
 
@@ -100,7 +104,7 @@ export function StocksTable({ stocks, initialView = "simple" }: { stocks: Stock[
 
   // Ekrandagi ustunlar va qatorlar, lekin yaxlitlanmagan qiymatlar bilan
   const exportCsv = () => downloadCsv(`aksiyalar_${view}.csv`, toCsv(
-    ["Ticker", "Nomi", "Turi", "ISIN", ...cols.map((c) => c.key)],
+    ["Ticker", "Nomi", "Turi", "ISIN", ...cols.map((c) => CSV_LABEL[c.key] ?? c.label)],
     rows.map((s) => [s.ticker, stockName(s), stockType(s.stock_type), s.isin,
       ...cols.map((c) => s[c.key] as string | number | null)]),
   ));
