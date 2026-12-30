@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Stock } from "@/lib/api";
+import { downloadCsv, toCsv } from "@/lib/csv";
 import { changeClass, pct, price, ratio, som, stockName, stockType } from "@/lib/format";
 import { easeOfSale, riskLevel, type Tone } from "@/lib/plain";
 
@@ -97,6 +98,13 @@ export function StocksTable({ stocks, initialView = "simple" }: { stocks: Stock[
       });
   }, [stocks, q, sort, liquidOnly, view, f]);
 
+  // Ekrandagi ustunlar va qatorlar, lekin yaxlitlanmagan qiymatlar bilan
+  const exportCsv = () => downloadCsv(`aksiyalar_${view}.csv`, toCsv(
+    ["Ticker", "Nomi", "Turi", "ISIN", ...cols.map((c) => c.key)],
+    rows.map((s) => [s.ticker, stockName(s), stockType(s.stock_type), s.isin,
+      ...cols.map((c) => s[c.key] as string | number | null)]),
+  ));
+
   return (
     <div className="card">
       <div className="flex flex-wrap items-center gap-3 p-4 border-b border-border">
@@ -115,6 +123,10 @@ export function StocksTable({ stocks, initialView = "simple" }: { stocks: Stock[
           Faqat oson sotiladiganlar
         </label>
         <span className="text-xs text-muted">{rows.length} ta</span>
+        <button onClick={exportCsv} disabled={rows.length === 0} title="Ko'rinib turgan qatorlarni Excel uchun yuklab olish"
+          className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-accent-soft disabled:opacity-50">
+          CSV yuklab olish
+        </button>
       </div>
       {view === "fund" && (
         <div className="flex flex-wrap items-center gap-4 px-4 py-3 border-b border-border bg-accent-soft/40">
