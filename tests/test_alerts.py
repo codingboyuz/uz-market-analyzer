@@ -2,6 +2,7 @@ import json
 import logging
 import threading
 from datetime import date, datetime, timedelta
+from unittest import mock
 
 import httpx
 import pytest
@@ -209,6 +210,9 @@ def test_bot_commands(sf, settings, market):
     assert "/watch" in h("/start")
     assert "qo'shildi: AAA" in h("/watch aaa")
     assert "avval qo'shilgan" in h("/watch AAA")
+    with mock.patch("uzma.alerts.bot.MAX_WATCH", 1):  # ro'yxat to'la
+        assert "avval qo'shilgan" in h("/watch AAA")
+        assert "Ko'pi bilan" in h("/watch BBB")
     assert "topilmadi" in h("/watch NOPE")
     assert "112" in h("/list")
     assert "Qoida #1" in h("/above AAA 120")
