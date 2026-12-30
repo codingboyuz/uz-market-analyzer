@@ -1,5 +1,7 @@
 # UZ Market Analyzer
 
+[![CI](https://github.com/codingboyuz/uz-market-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/codingboyuz/uz-market-analyzer/actions/workflows/ci.yml)
+
 O'zbekiston fond bozori (Toshkent Respublika fond birjasi) uchun tahlil platformasi.
 Ma'lumotlar **openinfo.uz** ochiq API'sidan olinadi.
 
@@ -8,7 +10,8 @@ Ma'lumotlar **openinfo.uz** ochiq API'sidan olinadi.
 > Ma'lumotlar manbasi: openinfo.uz. Qaror qabul qilishdan oldin litsenziyalangan broker yoki
 > maslahatchi bilan maslahatlashing.
 
-Holat: **1-bosqich (MVP)**: ma'lumot yig'ish, bozor ko'rsatkichlari, TOP-20 va Excel hisobot.
+Holat: **6 bosqichning kodi yozilgan**: ma'lumot yig'ish, fundamental tahlil, dashboard, Telegram ogohlantirishlari,
+yangiliklar agenti, ML tajriba va Docker orqali joylash ([docs/DEPLOY.md](docs/DEPLOY.md)).
 
 ## O'rnatish (Windows, PowerShell)
 
