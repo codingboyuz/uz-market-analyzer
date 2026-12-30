@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uz-market-analyzer"
+version = "0.1.0"
+description = "O'zbekiston fond bozori (UZSE) uchun tahlil platformasi"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx==0.29.0",
+    "tenacity==9.2.1",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "SQLAlchemy==2.1.10",
+    "alembic==1.20.1",
+    "pandas==3.1.2",
+    "numpy==2.5.5",
+    "openpyxl==3.1.5",
+    "tzdata==2026.6",
+    "fastapi==0.168.1",
+    "uvicorn==0.57.0",
+    "APScheduler==3.11.3",
+    "feedparser==6.0.12",
+    "RapidFuzz==3.14.7",
+    "scikit-learn==1.10.0",
+    "joblib==1.6.0",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]==3.3.2"]
+# ixtiyoriy: kuchliroq ko'p tilli embedding (torch + ~470 MB model yuklab olinadi)
+embeddings = ["sentence-transformers"]
+# ixtiyoriy: Claude API (LLM qatlami, default o'chiq)
+claude = ["anthropic"]
+dev = ["pytest==9.2.0", "ruff==0.17.7"]
+
+[project.scripts]
+uzma = "uzma.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+uzma = ["migrations/*.mako", "migrations/*.py", "migrations/versions/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["src/uzma/migrations/versions"]
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

@@ -1,0 +1,75 @@
+{
+    "count": 6656,
+    "total_pages": 1332,
+    "page_size": 5,
+    "current_page": 1,
+    "has_previous": false,
+    "has_next": true,
+    "results": [
+        {
+            "issuer_full_name": "<Kafolat sug'urta kompaniyasi> aksiyadorlik jamiyati",
+            "issuer_short_name": "<Kafolat sug'urta kompaniyasi> AJ",
+            "stock_type": "02",
+            "ticker": "KFSKP",
+            "trade_datetime": "2026-12-11T16:02:00.171000",
+            "isin_code": "UZ700110K018",
+            "market_id": "STK",
+            "board_id": "G1",
+            "trade_price": 4950.0,
+            "trade_quantity": 2.0,
+            "trading_value": 9900.0
+        },
+        {
+            "issuer_full_name": "<O'zpartamponaj> aksiyadorlik jamiyati",
+            "issuer_short_name": "<O'zpartamponaj> AJ",
+            "stock_type": "01",
+            "ticker": "UZPN",
+            "trade_datetime": "2026-12-11T16:02:00.171000",
+            "isin_code": "UZ7005950009",
+            "market_id": "STK",
+            "board_id": "G1",
+            "trade_price": 16997.99,
+            "trade_quantity": 30.0,
+            "trading_value": 509939.7
+        },
+        {
+            "issuer_full_name": "<Olmaliq kon-metallurgiya kombinati> aksiyadorlik jamiyati",
+            "issuer_short_name": "<Olmaliq KMK> AJ",
+            "stock_type": "02",
+            "ticker": "AGMKP",
+            "trade_datetime": "2026-12-11T16:02:00.171000",
+            "isin_code": "UZ700055K015",
+            "market_id": "STK",
+            "board_id": "G1",
+            "trade_price": 30000.0,
+            "trade_quantity": 1.0,
+            "trading_value": 30000.0
+        },
+        {
+            "issuer_full_name": "<O'ZBEKISTON RESPUBLIKASI MILLIY INVESTITSIYA JAMG'ARMASI> aksiyadorlik jamiyati",
+            "issuer_short_name": "<UzMIJ> AJ",
+            "stock_type": "01",
+            "ticker": "UZNF",
+            "trade_datetime": "2026-12-11T16:02:00.171000",
+            "isin_code": "UZ7058980010",
+            "market_id": "STK",
+            "board_id": "G1",
+            "trade_price": 6.45,
+            "trade_quantity": 2008.0,
+            "trading_value": 12951.6
+        },
+        {
+            "issuer_full_name": "<Agrobank> aksiyadorlik tijorat banki",
+            "issuer_short_name": "<Agrobank> ATB",
+            "stock_type": "01",
+            "ticker": "AGBA",
+            "trade_datetime": "2026-12-11T16:02:00.171000",
+            "isin_code": "UZ7001560000",
+            "market_id": "STK",
+            "board_id": "G1",
+            "trade_price": 570.0,
+            "trade_quantity": 105.0,
+            "trading_value": 59850.0
+        }
+    ]
+}

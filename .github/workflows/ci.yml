@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests
+      - run: pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t uzma-app:ci .
+      - run: docker build -t uzma-dashboard:ci frontend
+      - name: compose fayli to'g'riligi
+        run: |
+          POSTGRES_PASSWORD=x UZMA_DOMAIN=example.uz UZMA_AUTH_USER=a UZMA_AUTH_HASH=h \
+            docker compose -f docker-compose.yml config -q
+        env:
+          COMPOSE_DISABLE_ENV_FILE: "1"
+
+  # Ixtiyoriy: repo Settings -> Variables: DEPLOY_ENABLED=true; Secrets: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [docker]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+    steps:
+      - name: SSH orqali serverda yangilash
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          install -m 600 /dev/null key && printf '%s\n' "$SSH_KEY" > key
+          ssh -i key -o StrictHostKeyChecking=accept-new "$USER@$HOST" \
+            'cd /opt/uzma && git pull --ff-only && docker compose exec -T backup sh /backup.sh now && docker compose up -d --build && docker image prune -f'

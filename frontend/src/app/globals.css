@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #16181d;
+  --muted: #5f6775;
+  --border: #e3e6eb;
+  --accent: #1f5fbf;
+  --accent-soft: #e8f0fc;
+  --up: #12805c;
+  --down: #c2362f;
+  --warn-bg: #fff6e0;
+  --warn-fg: #7a5300;
+  --chart-grid: #e8ebf0;
+  --band: rgba(31, 95, 191, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --surface: #171a20;
+    --fg: #e8eaee;
+    --muted: #9aa3b2;
+    --border: #2a2f38;
+    --accent: #6ea4ff;
+    --accent-soft: #1a2638;
+    --up: #3ccf91;
+    --down: #ff6b62;
+    --warn-bg: #2b2412;
+    --warn-fg: #f3cd6d;
+    --chart-grid: #262b33;
+    --band: rgba(110, 164, 255, 0.18);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-fg: var(--warn-fg);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ML grafiklari: kategorik palitra (dataviz validatori: light/dark — PASS) */
+:root {
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #6a4ce2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #9887ef;
+  }
+}

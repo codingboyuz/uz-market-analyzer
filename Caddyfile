@@ -1,0 +1,31 @@
+# HTTPS (Let's Encrypt avtomatik) + login. Qiymatlar .env dan (docker-compose.yml).
+{$UZMA_DOMAIN} {
+	encode zstd gzip
+
+	# Dashboard ham, API ham login bilan himoyalangan (8.3)
+	basic_auth {
+		{$UZMA_AUTH_USER} {$UZMA_AUTH_HASH}
+	}
+
+	# FastAPI (kelajakdagi mobil ilova uchun): https://DOMEN/api/...
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		reverse_proxy dashboard:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+data/
+reports/*.xlsx
+.pytest_cache/
+.ruff_cache/
+build/
+backups/
+import/
+frontend/.next/
+frontend/node_modules/
+
+# Sirlar va lokal fayllar
+.env.*
+!.env.example
+*.pem
+*.key
+*.session
+id_rsa*
+id_ed25519*
+
+# Lokal bazalar va loglar
+*.db
+*.db-shm
+*.db-wal
+*.dump
+*.log

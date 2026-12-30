@@ -1,0 +1,145 @@
+# UZ Market Analyzer — server (6-bosqich). Qo'llanma: docs/DEPLOY.md
+#   docker compose up -d --build            # hammasi
+#   docker compose --profile llm up -d      # + mahalliy Ollama (>= 8 GB RAM)
+#
+# Faqat Caddy (80/443) tashqariga ochiq. db, api, dashboard ichki tarmoqda.
+# Bot, yangiliklar yig'uvchi va tahlilchi `worker` ichida bitta jarayonda ishlaydi:
+# shunda openinfo'ga bir vaqtda faqat bitta so'rov ketadi (fair use).
+
+name: uzma
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
+x-app: &app
+  build: .
+  image: uzma-app:latest
+  env_file: .env
+  environment:
+    UZMA_DATABASE_URL: postgresql+psycopg://uzma:${POSTGRES_PASSWORD:?.env da POSTGRES_PASSWORD yozing}@db:5432/uzma
+    UZMA_LOG_JSON: "true"
+    UZMA_OLLAMA_URL: http://ollama:11434
+  volumes:
+    - appdata:/app/data
+    - reports:/app/reports
+  restart: unless-stopped
+  logging: *logging
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: uzma
+      POSTGRES_DB: uzma
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env da POSTGRES_PASSWORD yozing}
+      TZ: Asia/Tashkent
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uzma -d uzma"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    logging: *logging
+
+  # Sxemani yaratadi/yangilaydi va chiqadi; api va worker undan keyin turadi
+  migrate:
+    <<: *app
+    command: ["uzma", "init-db"]
+    restart: "no"
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *app
+    command: ["uzma", "api", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  worker:
+    <<: *app
+    command: ["uzma", "worker", "--with-bot"]
+    # Ishlamay qolsa: ingest xatosi 3 marta yoki 24 soat yangilanmasa admin Telegram'da xabar oladi
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  dashboard:
+    build: ./frontend
+    image: uzma-dashboard:latest
+    environment:
+      UZMA_API_URL: http://api:8000
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      UZMA_DOMAIN: ${UZMA_DOMAIN:?.env da UZMA_DOMAIN yozing}
+      UZMA_AUTH_USER: ${UZMA_AUTH_USER:?.env da UZMA_AUTH_USER yozing}
+      UZMA_AUTH_HASH: ${UZMA_AUTH_HASH:?.env da UZMA_AUTH_HASH yozing (docs/DEPLOY.md)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      dashboard: { condition: service_healthy }
+    restart: unless-stopped
+    logging: *logging
+
+  # Har kuni 03:00 (Toshkent) pg_dump -> ./backups, 14 kundan eskilari o'chadi.
+  # Serverdan tashqariga nusxa: docs/DEPLOY.md, "Backup" bo'limi.
+  backup:
+    image: postgres:16-alpine
+    environment:
+      PGHOST: db
+      PGUSER: uzma
+      PGDATABASE: uzma
+      PGPASSWORD: ${POSTGRES_PASSWORD:?.env da POSTGRES_PASSWORD yozing}
+      TZ: Asia/Tashkent
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      BACKUP_HOUR: ${BACKUP_HOUR:-3}
+    volumes:
+      - ./deploy/backup.sh:/backup.sh:ro
+      - ./backups:/backups
+    entrypoint: ["sh", "/backup.sh"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+    logging: *logging
+
+  # Ixtiyoriy: UZMA_LLM_BACKEND=ollama bo'lsa. Model: docker compose exec ollama ollama pull qwen2.5:3b
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  pgdata:
+  appdata:
+  reports:
+  caddy_data:
+  caddy_config:
+  ollama:
