@@ -8,8 +8,9 @@ import { FundamentalsSection } from "@/components/fundamentals";
 import { Badge, Card, Change, ErrorView, Notice, PageTitle, Stat } from "@/components/ui";
 import { AutoNote, NewsCard } from "@/components/news";
 import { PlainSummary } from "@/components/plain-summary";
-import { api, type NewsResponse, type StockDetail } from "@/lib/api";
+import { api, ApiError, type NewsResponse, type StockDetail } from "@/lib/api";
 import { num, pct, price, som, stockName, stockType } from "@/lib/format";
+import { notFound } from "next/navigation";
 
 async function StockNews({ isin }: { isin: string }) {
   let data: NewsResponse;
@@ -37,6 +38,7 @@ async function StockContent({ params, searchParams }: Props) {
   try {
     data = await api<StockDetail>(`/api/stocks/${encodeURIComponent(ticker)}`);
   } catch (e) {
+    if (e instanceof ApiError && e.status === 404) notFound();
     return <ErrorView error={e} />;
   }
   const { stock: s, forecast: fc, bars, meta, fundamentals, events, watched } = data;
