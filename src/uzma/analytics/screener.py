@@ -63,7 +63,7 @@ FILTER_ALIASES = {
     "vol": "volatility_1y", "growth": "earnings_growth_yoy", "cap": "market_cap",
 }
 _OPS = {">=": "__ge__", "<=": "__le__", ">": "__gt__", "<": "__lt__", "=": "__eq__"}
-_RX = re.compile(r"^\s*([a-z_0-9]+)\s*(>=|<=|>|<|=)\s*(-?[0-9]+(?:\.[0-9]+)?)\s*(%?)\s*$")
+_RX = re.compile(r"^\s*([a-z_0-9]+)\s*(>=|<=|>|<|=)\s*(-?(?:[0-9]+\.?[0-9]*|\.[0-9]+))\s*(%?)\s*$")
 
 
 class FilterError(ValueError):
