@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/skeleton";
 import { StocksTable } from "@/components/stocks-table";
 import { ErrorView, PageTitle } from "@/components/ui";
 import { api, type StocksResponse } from "@/lib/api";
+
+export const metadata: Metadata = { title: "Aksiyalar" };
 
 async function StocksPageContent() {
   let data: StocksResponse;

@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/skeleton";
 import { AutoNote, CATEGORY_UZ, NewsCard } from "@/components/news";
 import { Card, ErrorView, Notice, PageTitle } from "@/components/ui";
 import { api, type NewsResponse } from "@/lib/api";
+
+export const metadata: Metadata = { title: "Yangiliklar" };
 
 type SP = Promise<{ [k: string]: string | string[] | undefined }>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";

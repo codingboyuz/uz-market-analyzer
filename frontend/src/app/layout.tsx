@@ -7,7 +7,7 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "cyrillic"] });
 
 export const metadata: Metadata = {
-  title: "UZ Market Analyzer",
+  title: { default: "UZ Market Analyzer", template: "%s | UZ Market Analyzer" },
   description: "O'zbekiston fond bozori bo'yicha ma'lumot va ko'rsatkichlar (openinfo.uz asosida)",
 };
 

@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/skeleton";
 import { Card, ErrorView, PageTitle } from "@/components/ui";
 import { api, type StatusResponse } from "@/lib/api";
+
+export const metadata: Metadata = { title: "Ma'lumot holati" };
 
 async function StatusPageContent() {
   let data: StatusResponse;
