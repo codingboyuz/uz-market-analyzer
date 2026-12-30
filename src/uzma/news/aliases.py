@@ -49,4 +49,5 @@ SEED_ALIASES: dict[str, list[str]] = {
     "UZML": ["UzMED-lizing", "Узмедлизинг"],
     "YRFS": ["Йўлрефтранс", "Yo'lreftrans"],
     "AGMKP": ["Алмалыкский ГМК", "Olmaliq KMK"],
+    "UZINP": ["O'zbekinvest"],
 }
