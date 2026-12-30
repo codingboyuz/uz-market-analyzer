@@ -120,7 +120,7 @@ export function StocksTable({ stocks, initialView = "simple" }: { stocks: Stock[
             </button>
           ))}
         </div>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Qidirish: ticker yoki nom"
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Qidirish: ticker yoki nom" aria-label="Aksiya qidirish"
           className="flex-1 min-w-[180px] rounded-md border border-border bg-bg px-3 py-1.5 text-sm outline-none focus:border-accent" />
         <label className="flex items-center gap-2 text-sm text-muted">
           <input type="checkbox" checked={liquidOnly} onChange={(e) => setLiquidOnly(e.target.checked)} />
@@ -156,7 +156,9 @@ export function StocksTable({ stocks, initialView = "simple" }: { stocks: Stock[
             <tr className="border-b border-border">
               <th className="px-4 py-2 text-left">Aksiya</th>
               {cols.map((c) => (
-                <th key={c.key} title={c.title} className="px-2 py-2 text-right whitespace-nowrap">
+                <th key={c.key} title={c.title} scope="col"
+                  aria-sort={sort.key === c.key ? (sort.dir === -1 ? "descending" : "ascending") : "none"}
+                  className="px-2 py-2 text-right whitespace-nowrap">
                   <button className="hover:text-fg"
                     onClick={() => setSort((s) => ({ key: c.key, dir: s.key === c.key ? (-s.dir as 1 | -1) : -1 }))}>
                     {c.label}{sort.key === c.key ? (sort.dir === -1 ? " ↓" : " ↑") : ""}
@@ -166,6 +168,13 @@ export function StocksTable({ stocks, initialView = "simple" }: { stocks: Stock[
             </tr>
           </thead>
           <tbody>
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={cols.length + 1} className="px-4 py-8 text-center text-muted">
+                  Hech narsa topilmadi. Qidiruv so&apos;zini yoki filtrlarni o&apos;zgartirib ko&apos;ring.
+                </td>
+              </tr>
+            )}
             {rows.map((s) => (
               <tr key={s.isin} className="border-b border-border last:border-0 hover:bg-accent-soft">
                 <td className="px-4 py-2">
